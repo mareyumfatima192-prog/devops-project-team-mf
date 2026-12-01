@@ -25,7 +25,7 @@ test: build
 	npm test --silent
 
 coverage: build
-	npx c8 --include=tools/config.js --include=tools/server.js --all --reporter=text --reporter=html npm test
+	npx c8 --include=tools/config.js --include=tools/server.js --all --reporter=text --reporter=html --reporter=lcov npm test
 
 check:
 	npm ls --all
