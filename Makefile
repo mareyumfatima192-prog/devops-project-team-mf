@@ -24,6 +24,9 @@ $(OUT_DIR)/%.html: $(SRC_DIR)/%.md package-lock.json | $(OUT_DIR) node_modules
 test: build
 	npm test --silent
 
+coverage: build
+	npx c8 --include=tools/config.js --include=tools/server.js --all --reporter=text --reporter=html npm test
+
 check:
 	npm ls --all
 

@@ -23,5 +23,8 @@
   "files": [
     "tools/",
     "README.md"
-  ]
+  ],
+  "devDependencies": {
+    "c8": "^12.0.0"
+  }
 }
