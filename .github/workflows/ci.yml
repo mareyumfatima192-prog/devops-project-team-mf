@@ -1,16 +1,58 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
 jobs:
-  build:
-    name: build-and-test
+  lint:
+    name: lint
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Build, test and package
-        run: make ci
+          node-version: '24'
+          cache: npm
+      - run: make lint
+
+  test:
+    name: test
+    needs: lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Run coverage
+        run: make coverage
+      - name: smoke test
+        run: |
+          PORT=8080 APP_ENV=ci node tools/server.js &
+          curl --fail --silent --retry 5 --retry-connrefused --retry-delay 1 \
+            http://localhost:8080/health
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
+
+  package:
+    name: package
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: make package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devops-pipeline
+          path: '*.tgz'
+          if-no-files-found: error
