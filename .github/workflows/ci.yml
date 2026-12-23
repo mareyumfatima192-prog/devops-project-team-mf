@@ -32,8 +32,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Check package
-        run: npm pack --dry-run
+      - run: npm pack --dry-run
 
   test:
     name: test
@@ -46,4 +45,5 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Build and test
+        run: make test
