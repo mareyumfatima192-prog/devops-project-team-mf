@@ -23,6 +23,7 @@ spec:
       labels:
         app: db
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: postgres
           image: postgres:18-alpine
@@ -49,6 +50,15 @@ spec:
                 - site
             periodSeconds: 5
             initialDelaySeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+              ephemeral-storage: 1Gi
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql

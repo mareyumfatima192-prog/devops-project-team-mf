@@ -148,5 +148,8 @@ if (require.main === module) {
     process.on('SIGINT', () => shutdown(server, 'SIGINT', counter));
   }
 
-  boot();
+  boot().catch((err) => {
+    console.error('Application startup failed:', err);
+    process.exitCode = 1;
+  });
 }
